@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CodeBuddy Work Mode · AI Workshop 用戶案例集 | 氫能週</title>
+<meta name="description" content="氫能週 AI Workshop · CodeBuddy Work Mode 用戶案例集 — 5 個專業場景 + 10 個日常 Agent 應用 + 3 個氫能產業專屬案例" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@300;400;500;600;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/shared.css">
+</head>
+<body>
+
+<!-- 頂部 Nav -->
+<div class="topnav">
+  <div class="topnav-inner">
+    <div class="brand">
+      <img class="brand-logo-img" src="https://codebuddy-1328495429.cos.accelerate.myqcloud.com/web/ide/1e1933df058f68e4edda1b2d434011718beb3c64/assets/images/codeCat-C0VOzdFl.gif" alt="CodeBuddy" />
+      <div>
+        <div class="brand-name">CodeBuddy</div>
+        <div class="brand-sub">Work Mode · 騰訊 CSIG</div>
+      </div>
+    </div>
+    <div style="font-size:15px;color:var(--text-2);font-weight:500">2026 氫能週 · AI Workshop 現場版</div>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">⚡ 5 個專業場景 · 10 個日常案例 · 3 個氫能週限定</div>
+      <h1>你在這場 Workshop 裡，<br/>可以用 <span class="hl">CodeBuddy Work Mode</span> 做什麼</h1>
+      <p class="lead">面向香港工業、青年領袖、金融專業、再培訓、資訊科技五大群體 — 每場附 Prompt 與真實成果樣本，讓你眼見為實。</p>
+      <div class="hero-cta-row">
+        <a href="#sessions" class="btn btn-primary">瀏覽 5 個場次 ↓</a>
+        <a href="#scenarios" class="btn btn-ghost">日常場景庫</a>
+        <a href="#hydrogen" class="btn btn-ghost">⚡ 氫能週限定</a>
+      </div>
+    </div>
+    <div class="hero-logo-wrap">
+      <img src="https://codebuddy-1328495429.cos.accelerate.myqcloud.com/web/ide/1e1933df058f68e4edda1b2d434011718beb3c64/assets/images/codeCat-C0VOzdFl.gif" alt="CodeBuddy Work Mode" class="hero-logo-img" />
+    </div>
+  </div>
+</section>
+
+<!-- 5 場次卡片牆 -->
+<section class="container" id="sessions" style="padding:64px 24px 32px">
+  <h2 class="sec-h2">場次速覽</h2>
+  <p class="sec-sub">點擊卡片進入對應場次的用戶案例與 Prompt</p>
+  <div class="session-grid" id="session-grid"></div>
+</section>
+
+<!-- 日常場景庫 -->
+<section class="scen-section" id="scenarios">
+  <div class="container">
+    <h2 class="sec-h2">CodeBuddy Work Mode 日常使用場景庫</h2>
+    <p class="sec-sub">10 個只有 AI Agent 才做得到的日常場景 · 含 Prompt、預期時間與難度</p>
+    <div id="scen-compare"></div>
+    <div class="scen-cat-tabs" id="scen-cat-tabs"></div>
+    <div class="scen-grid" id="scen-grid"></div>
+  </div>
+</section>
+
+<!-- 氫能週限定 -->
+<section class="hyd-section" id="hydrogen">
+  <div class="container">
+    <div class="hyd-eyebrow">⚡ 氫能週限定 · Hydrogen Week Special</div>
+    <h2 class="sec-h2">氫能產業 AI Agent 場景</h2>
+    <p class="sec-sub">3 個直接服務本次氫能週主題的 Agent 應用 · 同樣含 Prompt、時間與難度</p>
+    <div class="scen-grid" id="hyd-grid"></div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:12px">
+          <img class="brand-logo-img" src="https://codebuddy-1328495429.cos.accelerate.myqcloud.com/web/ide/1e1933df058f68e4edda1b2d434011718beb3c64/assets/images/codeCat-C0VOzdFl.gif" alt="CodeBuddy" />
+          <div>
+            <div style="font-weight:700;font-size:20px;color:var(--text);line-height:1.1">CodeBuddy</div>
+            <div style="font-size:13px;color:var(--text-3)">Work Mode</div>
+          </div>
+        </div>
+        <p class="desc">企業級 AI Agent 工作平台 — 把 LLM 嵌進你的真實工作流，讀檔、查網、自動化、出圖、出文檔。</p>
+        <a href="#" class="btn btn-primary">立即試用 CodeBuddy Work Mode →</a>
+      </div>
+      <div class="right">
+        <h5>演示聯絡</h5>
+        <div class="name">Kelven Huang</div>
+        <div class="role">騰訊 CSIG · 港澳業務</div>
+        <div class="copy">© 2026 氫能週 AI Workshop · CodeBuddy Work Mode Use Case Showcase</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/sessions-data.js"></script>
+<script>
+  // 渲染 5 場次卡片
+  document.getElementById('session-grid').innerHTML = SESSIONS.map(s=>`
+    <a href="session-${s.id}.html" class="session-card">
+      <div class="num">${s.no}</div>
+      <h3>${s.name}</h3>
+      <div class="en">${s.en}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px">
+        ${s.industries.map(t=>`<span style="font-size:13px;padding:3px 9px;border-radius:6px;background:var(--bg-soft);color:var(--text-2)">${t}</span>`).join('')}
+      </div>
+      <div class="arrow">查看 3 個案例 →</div>
+    </a>
+  `).join('');
+
+  renderScenarios();
+  renderHydrogen();
+</script>
+
+</body>
+</html>

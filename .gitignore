@@ -1,0 +1,7 @@
+# Local assets not needed for deployment (logo uses CDN)
+assets/codebuddy-logo.gif
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
