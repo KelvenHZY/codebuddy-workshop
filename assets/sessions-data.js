@@ -645,6 +645,7 @@ function tagClass(t){return t==='local'?'local':t==='web'?'web':'auto'}
 function tagIcon(t){return t==='local'?'📁':t==='web'?'🌐':'⏰'}
 
 function renderTopNav(currentId){
+  const current = SESSIONS.find(s=>s.id===currentId);
   const chips = SESSIONS.map(s=>`
     <a href="session-${s.id}.html" class="chip${s.id===currentId?' active':''}">
       <span class="chip-num">${s.no}</span>${s.name}
@@ -659,10 +660,40 @@ function renderTopNav(currentId){
             <div class="brand-sub">Work Mode · 騰訊 CSIG</div>
           </div>
         </div>
-        <div class="chip-nav">${chips}</div>
-        <a href="index.html" class="back-home">← 返回首頁</a>
+        <div class="chip-nav-wrap">
+          <button class="chip-nav-toggle" type="button" onclick="toggleChipNav(this)" aria-expanded="false">
+            <span class="chip chip-current">
+              <span class="chip-num">${current.no}</span>${current.name}
+            </span>
+            <span class="chip-toggle-label">切換場次</span>
+            <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="chip-nav-dropdown" id="chip-nav-dropdown">${chips}</div>
+        </div>
+        <a href="index.html" class="back-home" title="返回首頁" aria-label="返回首頁">←</a>
       </div>
     </div>`;
+}
+
+function toggleChipNav(btn){
+  const wrap = btn.parentElement;
+  const isOpen = wrap.classList.toggle('open');
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  if(isOpen){
+    setTimeout(()=>{
+      document.addEventListener('click', closeChipNavOnOutside, {once:true});
+    },0);
+  }
+}
+function closeChipNavOnOutside(e){
+  const wrap = document.querySelector('.chip-nav-wrap');
+  if(wrap && !wrap.contains(e.target)){
+    wrap.classList.remove('open');
+    const btn = wrap.querySelector('.chip-nav-toggle');
+    if(btn) btn.setAttribute('aria-expanded','false');
+  }else if(wrap){
+    document.addEventListener('click', closeChipNavOnOutside, {once:true});
+  }
 }
 
 function renderSessionPage(id){
