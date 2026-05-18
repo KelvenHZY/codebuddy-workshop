@@ -1,6 +1,9 @@
 # Local assets not needed for deployment (logo uses CDN)
 assets/codebuddy-logo.gif
 
+# Local deploy script (contains credentials)
+deploy-github.ps1
+
 # OS files
 .DS_Store
 Thumbs.db

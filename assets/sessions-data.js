@@ -721,7 +721,7 @@ function renderTipsAndFooter(){
     <section class="scen-section" id="scenarios">
       <div class="container">
         <h2 class="sec-h2">CodeBuddy Work Mode 日常使用場景庫</h2>
-        <p class="sec-sub">10 個只有 AI Agent 才做得到的日常場景 · 含 Prompt、預期時間與難度</p>
+        <p class="sec-sub">5 個只有 AI Agent 才做得到的場景 · 含 Prompt、預期時間與難度</p>
         <div id="scen-compare"></div>
         <div class="scen-cat-tabs" id="scen-cat-tabs"></div>
         <div class="scen-grid" id="scen-grid"></div>
@@ -774,73 +774,19 @@ function copyPrompt(btn){
 /* ========== 普通人場景庫 · 10 個只有 AI Agent 才做得到 ========== */
 const SCEN_CATEGORIES = [
   {id:'all', icon:'✨', label:'全部'},
-  {id:'pro', icon:'💼', label:'Professional · 工作與專業'},
   {id:'daily', icon:'🏠', label:'Daily Life · 家庭與日常'},
-  {id:'finance', icon:'💰', label:'Finance · 財務與資源'},
   {id:'lifestyle', icon:'✈️', label:'Lifestyle · 旅遊休閒健康'},
   {id:'growth', icon:'📚', label:'Growth · 學習與成長'}
 ];
 
-/* AI Agent vs Chatbot 能力對比 */
-const AGENT_VS_CHATBOT = [
-  {dim:'文件處理', chat:'只能讀你貼進對話框的文字', agent:'直接讀寫本地 Excel / PDF / Word，輸出新檔案到你電腦'},
-  {dim:'資訊獲取', chat:'知識停留在訓練截止日', agent:'即時抓網頁、API、新聞、行情、天氣，隨叫隨用'},
-  {dim:'多步驟任務', chat:'你給一句，它答一句', agent:'自主拆解 10+ 步驟，逐步驗證、回頭修正、報告進度'},
-  {dim:'工具使用', chat:'純文字回覆', agent:'會用 Excel 函式、Photoshop、瀏覽器、終端、API'},
-  {dim:'記憶與學習', chat:'每次新對話都失憶', agent:'跨會話長期記憶，越用越懂你的偏好與工作流'},
-  {dim:'執行時機', chat:'必須你在場提問', agent:'定時觸發、條件觸發、後台運行、發現異常自動告警'}
-];
-
 const SCENARIOS = [
-  // === Professional · 工作與專業 ===
-  {
-    no:'01', cat:'pro', icon:'📑', accent:'#4D96FF',
-    title:'PDF 一鍵摘要 + 重點高亮',
-    desc:'丟一份 30 頁 PDF（合約 / 報告 / 論文）給 Agent，3 分鐘內回給你一頁摘要 + Top 10 重點 + 關鍵術語表。',
-    agentOnly:'Chatbot 只能讀你貼進對話框的文字片段；Agent 直接打開你電腦上的 PDF，看完整份。',
-    capabilities:['讀本地 PDF','摘要','重點提取'],
-    time:'~3 min', level:'beginner', levelLabel:'入門',
-    prompt:`幫我看 D:\\Documents\\report.pdf 這份 30 頁報告。請：
-① 用 200 字總結整份報告
-② 列出 Top 10 重點（每條一句）
-③ 把專業術語列成中英對照表
-繁體中文輸出。`
-  },
-  {
-    no:'02', cat:'pro', icon:'📊', accent:'#9B72CB',
-    title:'Excel 表格自動可視化',
-    desc:'把 Excel 給 Agent，它自動看懂欄位結構，挑最合適的圖表（柱 / 線 / 圓餅 / 散點）並輸出可編輯 .pptx。',
-    agentOnly:'Chatbot 只能說「你應該畫個柱狀圖」；Agent 直接讀 Excel、選圖、生成 PowerPoint 給你。',
-    capabilities:['讀本地 Excel','圖表推薦','輸出 PPT'],
-    time:'~4 min', level:'beginner', levelLabel:'入門',
-    prompt:`D:\\Sales\\q1_data.xlsx 是我們 Q1 銷售數據。請：
-① 看懂每個工作表的欄位含義
-② 自動挑 4 張最有信息量的圖（建議哪些：趨勢、佔比、地區對比等）
-③ 輸出一份 .pptx 報告到 D:\\output\\q1_report.pptx，每張圖配一句解讀
-繁體中文。`
-  },
-
   // === Daily Life · 家庭與日常 ===
   {
-    no:'03', cat:'daily', icon:'🍳', desc_accent:'#FF6B9D', accent:'#FF6B9D',
-    title:'看冰箱照片出今晚菜單',
-    desc:'拍一張冰箱內部照片給 Agent，它識別現有食材，給你 3 個今晚晚餐方案 + 步驟食譜。',
-    agentOnly:'Chatbot 看不到圖片裡的食材；Agent 直接做圖像識別，看清你冰箱裡有什麼。',
-    capabilities:['圖像識別','食譜生成'],
-    time:'~2 min', level:'beginner', levelLabel:'入門',
-    prompt:`這是我冰箱現在的照片：[拖入 fridge.jpg]
-請：
-① 識別所有食材（包括蔬菜、肉類、蛋奶、調味料）
-② 推薦 3 個今晚可做的晚餐方案（30 分鐘內可完成）
-③ 每個方案給簡單步驟食譜
-繁體中文。`
-  },
-  {
-    no:'04', cat:'daily', icon:'✉️', accent:'#FFD93D',
-    title:'隨手寫一張漂亮邀請卡',
-    desc:'告訴 Agent 主題、收件人、日期，它直接生成一張可下載的精美邀請卡 HTML（可印可發朋友圈）。',
-    agentOnly:'Chatbot 只能給你文字祝福；Agent 直接設計圖文版型，輸出可用的 HTML / 圖片。',
-    capabilities:['設計排版','HTML 生成'],
+    no:'01', cat:'daily', icon:'✉️', accent:'#FFD93D',
+    title:'一鍵生成可離線打開的精美邀請卡',
+    desc:'告訴 Agent 主題、收件人、日期，幾分鐘內它把一張完整版型的單檔 HTML 邀請卡寫進你電腦資料夾，雙擊離線可用、可印可截圖分享。',
+    agentOnly:'Agent 直接把可離線打開的單檔 HTML 寫進你指定的本地路徑，含背景圖示、字體、配色全內聯，雙擊即可在瀏覽器列印或截圖；不需要上傳下載、不需要任何雲端工具。',
+    capabilities:['本地寫檔','HTML 設計排版','離線可用'],
     time:'~3 min', level:'beginner', levelLabel:'入門',
     prompt:`幫我做一張女兒 7 歲生日派對邀請卡：
 - 主題：太空探險
@@ -848,134 +794,88 @@ const SCENARIOS = [
 - 地點：家中
 - 邀請對象：8 位小朋友 + 家長
 
-風格要可愛、用太空配色（紫 + 藍 + 黃星星）。輸出單檔 HTML（內含背景圖示），雙擊即可在瀏覽器打開列印或截圖發朋友圈。繁體中文。`
-  },
-
-  // === Finance · 財務與資源 ===
-  {
-    no:'05', cat:'finance', icon:'💳', accent:'#6BCB77',
-    title:'信用卡帳單分類餅圖',
-    desc:'貼一張信用卡帳單截圖給 Agent，它識別每筆消費分類，輸出彩色餅圖 + 異常支出提醒。',
-    agentOnly:'Chatbot 只能讀你打字輸入的數字；Agent 直接看截圖，自動 OCR 並做分類圖表。',
-    capabilities:['圖像 OCR','自動分類','圖表生成'],
-    time:'~3 min', level:'beginner', levelLabel:'入門',
-    prompt:`這是我 4 月信用卡帳單截圖：[拖入 statement.jpg]
-請：
-① 識別每筆消費（商戶、金額、日期）
-② 自動分類（餐飲 / 購物 / 交通 / 娛樂 / 其他）
-③ 輸出一張彩色餅圖（HTML）
-④ 標出 Top 3 最大支出與 1 個異常支出（金額或商戶異常）
-繁體中文。`
-  },
-  {
-    no:'06', cat:'finance', icon:'🧮', accent:'#4D96FF',
-    title:'簡易家庭預算試算表',
-    desc:'說出你的薪資與固定開支，Agent 直接給你一個帶公式的可編輯 Excel 預算表，餘額自動計算。',
-    agentOnly:'Chatbot 只能算給你看；Agent 直接生成可下載的 Excel 檔，公式齊全，未來可一直用。',
-    capabilities:['生成 Excel','寫公式'],
-    time:'~3 min', level:'beginner', levelLabel:'入門',
-    prompt:`幫我做一份月度家庭預算 Excel：
-- 月薪：HK$60,000（夫妻合計）
-- 固定支出：租金 22,000 / 水電網 1,500 / 保險 3,000 / 父母家用 5,000
-- 浮動支出類別：餐飲、交通、購物、娛樂、教育、醫療、其他
-- 儲蓄目標：每月 20%
-
-要求：
-① 表格有「預算」與「實際」兩欄，自動算差額
-② 餘額自動帶公式
-③ 加一個簡單的儲蓄進度條（用條件格式）
-④ 輸出到 D:\\budget.xlsx
-繁體中文。`
+風格要可愛、用太空配色（紫 + 藍 + 黃星星）。
+輸出單檔 HTML 到 D:\\Invites\\birthday.html（背景圖示、字體、CSS 全部內聯），雙擊即可在瀏覽器打開列印或截圖發朋友圈。繁體中文。`
   },
 
   // === Lifestyle · 旅遊休閒健康 ===
   {
-    no:'07', cat:'lifestyle', icon:'🗺️', accent:'#FF6B9D',
-    title:'三日週末小旅行行程',
-    desc:'告訴 Agent 目的地與喜好，它出一份逐項時間表 + 必訂餐廳 + 交通指引，可直接列印帶上飛機。',
-    agentOnly:'Chatbot 只能給文字建議；Agent 整合多日行程、結合天氣與你的偏好，輸出完整可印行程單。',
-    capabilities:['行程規劃','時間排程','PDF 輸出'],
-    time:'~4 min', level:'beginner', levelLabel:'入門',
+    no:'02', cat:'lifestyle', icon:'🗺️', accent:'#FF6B9D',
+    title:'整合即時航班/天氣/餐廳的旅行行程單',
+    desc:'告訴 Agent 目的地與喜好，它即時抓取航班動態、未來幾日天氣、餐廳訂位資訊，多步驟編排出一份逐項時間表 PDF，存進你電腦可印可帶上飛機。',
+    agentOnly:'Agent 自主串接多個即時資料源（航班 API、天氣 API、餐廳訂位平台、地圖路線），把跨工具查到的結果整合成一份結構化 PDF 寫到本地；十多個步驟一次跑完，期間還會自動回頭驗證票價與訂位狀態。',
+    capabilities:['即時抓網','多源整合','多步編排','本地寫 PDF'],
+    time:'~4 min', level:'intermediate', levelLabel:'進階',
     prompt:`幫我做一份「香港 → 台北 3 日 2 晚」週末行程：
 - 出行：5/30（六）早班機，6/1（一）下午機
 - 喜好：文青咖啡店、夜市、書店；不愛擁擠景點
 - 預算：HK$6,000 / 人（連機票）
 
-請給：
-① 每日逐項時間表（早 / 午 / 晚 + 上 / 下午）
-② 必訂餐廳 3 間（含預約方式）
-③ 交通方式（含具體路線與時間）
-④ 雨天備案
-⑤ 輸出 PDF 行程單到 D:\\trip_taipei.pdf，可印可帶上飛機。
+請執行以下步驟：
+① 即時查詢 5/30 香港 → 台北 早班機的具體航班、票價、剩餘座位
+② 抓取 5/30–6/1 台北每日天氣預報，雨天行程做替代方案
+③ 為每日逐項排程（早 / 午 / 晚 + 上 / 下午），含交通方式與分鐘級時間
+④ 推薦並查詢 3 間必訂餐廳的訂位方式（電話 / 線上 / LINE）與當前可訂時段
+⑤ 整合輸出 PDF 行程單到 D:\\Trips\\taipei_3d.pdf，A4 直印，含 QR Code 連到地圖路線
 繁體中文。`
   },
   {
-    no:'08', cat:'lifestyle', icon:'🏃', accent:'#6BCB77',
-    title:'4 週入門跑步打卡日曆',
-    desc:'說出你的目標，Agent 直接給你一張 4 週訓練日曆 PDF，每天該跑多少、該休多久寫得清清楚楚。',
-    agentOnly:'Chatbot 只給文字計劃；Agent 直接排版成可列印日曆，貼冰箱上每天打勾。',
-    capabilities:['計劃生成','日曆排版','PDF 輸出'],
-    time:'~3 min', level:'beginner', levelLabel:'入門',
+    no:'03', cat:'lifestyle', icon:'🏃', accent:'#6BCB77',
+    title:'寫進日曆 + 每日定時提醒的訓練計劃',
+    desc:'說出你的目標，Agent 不只生成 PDF 訓練表，還會把每天的訓練自動同步到你的 Google/Apple Calendar，並設定每日定時推送提醒，後台跑完整 4 週。',
+    agentOnly:'Agent 把訓練計劃寫進本地 PDF 後，還會主動呼叫日曆 API 把每日訓練排程寫入你的 Google/Apple Calendar，並設定每天定時觸發提醒；4 週期間在後台運行，無需你重複操作。',
+    capabilities:['日曆 API 寫入','定時觸發','後台運行','本地寫 PDF'],
+    time:'~3 min', level:'intermediate', levelLabel:'進階',
     prompt:`我從零開始想跑步，目標 4 週後能不間斷跑 5 公里。
 - 我 35 歲，沒運動習慣
-- 一週可跑 3 次
+- 一週可跑 3 次（週二 / 週四 / 週六）
+- 偏好早上 7:00 訓練
 
-請給我：
-① 4 週日曆式訓練計劃（每天具體做什麼：跑走交替的時間 / 距離 / 配速）
-② 每週末加一句鼓勵金句
-③ 輸出可列印 PDF 到 D:\\run4w.pdf，A4 一張，貼冰箱用
+請執行：
+① 設計 4 週日曆式訓練計劃（每天的距離 / 配速 / 跑走交替時間）
+② 輸出可列印 PDF 到 D:\\Run\\plan_4w.pdf，A4 一張貼冰箱
+③ 把每天的訓練排程寫入我的 Google Calendar（事件名稱、時長、地點欄位填家附近公園）
+④ 為每個訓練日早上 6:30 設定推送提醒（含當天訓練重點）
+⑤ 設定一個每週日 20:00 的定時任務，自動回顧上週完成度並調整下週強度
 繁體中文。`
   },
 
   // === Growth · 學習與成長 ===
   {
-    no:'09', cat:'growth', icon:'🃏', accent:'#9B72CB',
-    title:'任意主題快速生成複習卡',
-    desc:'說出主題（歷史朝代 / 醫學名詞 / 英文單字），Agent 立即生成 30 張正反面互動學習卡網頁。',
-    agentOnly:'Chatbot 只能逐張答你；Agent 直接做出能翻面、能標已掌握、能洗牌的整套互動卡片網頁。',
-    capabilities:['知識整理','互動 HTML','本地儲存'],
+    no:'04', cat:'growth', icon:'🃏', accent:'#9B72CB',
+    title:'帶 localStorage 進度的互動學習卡網頁',
+    desc:'說出主題（歷史朝代 / 醫學名詞 / 英文單字），Agent 把一個含翻面、洗牌、已掌握標記、跨會話進度儲存的單檔 HTML 學習卡網頁寫進你電腦。',
+    agentOnly:'Agent 寫出完整的 HTML + CSS + JavaScript 互動程式碼，含 localStorage 邏輯讓你下次打開仍保留學習進度；整套網頁壓進單檔，全部寫到你本地路徑，離線可用、可備份、可分享給孩子。',
+    capabilities:['寫互動 JS','localStorage 邏輯','本地寫 HTML','離線可用'],
     time:'~4 min', level:'beginner', levelLabel:'入門',
     prompt:`幫我做一套「中國歷代王朝」學習卡：
 ① 30 張卡，正面是朝代名 + 起訖年份，背面是建立者 / 都城 / 一句歷史定位
 ② 可在瀏覽器點擊翻面
-③ 可標「已掌握 / 待複習」並儲存（localStorage）
+③ 可標「已掌握 / 待複習」並儲存到 localStorage（下次打開保留進度）
 ④ 可一鍵洗牌
-⑤ 風格：書卷氣米白 + 深棕字
-輸出單檔 HTML 到 D:\\flashcards.html，雙擊可用。繁體中文。`
+⑤ 加一個學習進度條，顯示已掌握比例
+⑥ 風格：書卷氣米白 + 深棕字
+
+整套寫成單檔 HTML（CSS / JS 全內聯）輸出到 D:\\Study\\flashcards.html，雙擊可用、可離線、可備份。繁體中文。`
   },
   {
-    no:'10', cat:'growth', icon:'📖', accent:'#FFD93D',
-    title:'一篇文章拆成思維導圖',
-    desc:'丟一篇文章 / Word / PDF，Agent 自動抓主題與分支，生成可展開可摺疊的視覺化思維導圖。',
-    agentOnly:'Chatbot 只能用文字列大綱；Agent 直接生成可互動視覺化思維導圖網頁。',
-    capabilities:['讀本地檔案','結構提取','視覺化'],
+    no:'05', cat:'growth', icon:'📖', accent:'#FFD93D',
+    title:'讀本地長文 → 寫互動思維導圖到電腦',
+    desc:'丟一份本地 PDF 或 Word 給 Agent，它讀完整份文章、抓主題分支，把可摺疊展開的互動思維導圖網頁寫進你電腦資料夾。',
+    agentOnly:'Agent 直接讀你本地路徑的 PDF / Word 全文，做結構化提取後產出含 SVG 動畫和摺疊互動的單檔 HTML 寫到本地；從讀檔到寫檔全程離線閉環，不需要把文件上傳到任何雲端。',
+    capabilities:['讀本地 PDF/Word','結構提取','寫互動 HTML','離線閉環'],
     time:'~3 min', level:'beginner', levelLabel:'入門',
-    prompt:`D:\\Reading\\article.pdf 是我剛讀完的一篇 8000 字長文，幫我：
-① 抓出 1 個主題、5 個一級分支、每個分支 3-5 個二級重點
-② 輸出單檔 HTML 思維導圖（可點擊摺疊 / 展開）
-③ 用淺藍配白色簡潔風格
-④ 存到 D:\\mindmap.html，雙擊可在瀏覽器打開
+    prompt:`D:\\Reading\\article.pdf 是我剛讀完的一篇 8000 字長文，請：
+① 讀完整份文件
+② 抓出 1 個主題、5 個一級分支、每個分支 3-5 個二級重點
+③ 寫一份單檔 HTML 思維導圖（CSS / JS 內聯），支援點擊摺疊 / 展開、線條動畫、滑鼠懸停高亮
+④ 用淺藍配白色簡潔風格
+⑤ 寫到 D:\\Reading\\mindmap.html，雙擊可在瀏覽器打開
 繁體中文。`
   }
 ];
 
 function renderScenarios(){
-  const cmpDiv = document.getElementById('scen-compare');
-  if(cmpDiv){
-    cmpDiv.innerHTML = `
-      <div class="cmp-wrap">
-        <div class="cmp-head">
-          <div class="cmp-title">🤖 為什麼是 AI Agent，不是 Chatbot？</div>
-          <div class="cmp-sub">同樣的問題，傳統 Chatbot 只能聊，CodeBuddy Work Mode 真的能做</div>
-        </div>
-        <table class="cmp-table">
-          <thead><tr><th>能力維度</th><th>💬 Chatbot 做得到</th><th>⚡ AI Agent 才做得到</th></tr></thead>
-          <tbody>
-            ${AGENT_VS_CHATBOT.map(r=>`<tr><td class="dim">${r.dim}</td><td class="chat-cell">${r.chat}</td><td class="agent-cell">${r.agent}</td></tr>`).join('')}
-          </tbody>
-        </table>
-      </div>`;
-  }
   const tabs = document.getElementById('scen-cat-tabs');
   const grid = document.getElementById('scen-grid');
   if(!tabs||!grid) return;
@@ -1000,7 +900,7 @@ function renderScenarios(){
         </div>
         <div class="scen-detail" onclick="event.stopPropagation()">
           <div class="agent-only-box">
-            <div class="agent-only-label">⚡ Chatbot 做不到，Agent 才能</div>
+            <div class="agent-only-label">⚡ AI Agent 獨有能力</div>
             <div class="agent-only-text">${s.agentOnly}</div>
           </div>
           <div style="font-size:12px;color:var(--text-3);margin:12px 0 6px">📋 Prompt 範本</div>
