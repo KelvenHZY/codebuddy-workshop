@@ -20,7 +20,7 @@ const SESSIONS = [
         id:'1.2', tag:'web', tagLabel:'聯網檢索',
         title:'競品最新動態 + 關稅政策週報',
         role:'CFO / COO / 市場總監',
-        pain:'追蹤海外競品 + 美中關稅 + 工貿署政策，靠人手 Google 太慢。',
+        pain:'追蹤海外競品 + 美中關稅 + 工貿署政策，靠人手搜索太慢。',
         prompt:`幫我整理過去 7 天關於以下主題的權威資訊：
 ① 美中關稅最新調整對香港製造業出口的影響；
 ② [競品 A、B、C] 在東南亞市場的新動向；
@@ -645,7 +645,6 @@ function tagClass(t){return t==='local'?'local':t==='web'?'web':'auto'}
 function tagIcon(t){return t==='local'?'📁':t==='web'?'🌐':'⏰'}
 
 function renderTopNav(currentId){
-  const back = `<a href="index.html" class="back-home">← 返回首頁</a>`;
   const chips = SESSIONS.map(s=>`
     <a href="session-${s.id}.html" class="chip${s.id===currentId?' active':''}">
       <span class="chip-num">${s.no}</span>${s.name}
@@ -654,14 +653,14 @@ function renderTopNav(currentId){
     <div class="topnav">
       <div class="topnav-inner">
         <div class="brand">
-          <img class="brand-logo-img" src="https://codebuddy-1328495429.cos.accelerate.myqcloud.com/web/ide/1e1933df058f68e4edda1b2d434011718beb3c64/assets/images/codeCat-C0VOzdFl.gif" alt="CodeBuddy" />
+          <img class="brand-logo-img" src="assets/codebuddy_icon.png" alt="CodeBuddy" />
           <div>
             <div class="brand-name">CodeBuddy</div>
             <div class="brand-sub">Work Mode · 騰訊 CSIG</div>
           </div>
         </div>
         <div class="chip-nav">${chips}</div>
-        ${back}
+        <a href="index.html" class="back-home">← 返回首頁</a>
       </div>
     </div>`;
 }
@@ -721,8 +720,7 @@ function renderTipsAndFooter(){
     <section class="scen-section" id="scenarios">
       <div class="container">
         <h2 class="sec-h2">CodeBuddy Work Mode 日常使用場景庫</h2>
-        <p class="sec-sub">5 個只有 AI Agent 才做得到的場景 · 含 Prompt、預期時間與難度</p>
-        <div id="scen-compare"></div>
+        <p class="sec-sub">5 個日常 + 5 個職場 · 共 10 個只有 AI Agent 才做得到的場景</p>
         <div class="scen-cat-tabs" id="scen-cat-tabs"></div>
         <div class="scen-grid" id="scen-grid"></div>
       </div>
@@ -740,7 +738,7 @@ function renderTipsAndFooter(){
         <div class="footer-grid">
           <div>
             <div class="brand" style="margin-bottom:12px">
-              <img class="brand-logo-img" src="https://codebuddy-1328495429.cos.accelerate.myqcloud.com/web/ide/1e1933df058f68e4edda1b2d434011718beb3c64/assets/images/codeCat-C0VOzdFl.gif" alt="CodeBuddy" />
+              <img class="brand-logo-img" src="assets/codebuddy_icon.png" alt="CodeBuddy" />
               <div>
                 <div style="font-weight:700;font-size:20px;color:var(--text);line-height:1.1">CodeBuddy</div>
                 <div style="font-size:13px;color:var(--text-3)">Work Mode</div>
@@ -774,6 +772,7 @@ function copyPrompt(btn){
 /* ========== 普通人場景庫 · 10 個只有 AI Agent 才做得到 ========== */
 const SCEN_CATEGORIES = [
   {id:'all', icon:'✨', label:'全部'},
+  {id:'work', icon:'💼', label:'Work · 職場與專業'},
   {id:'daily', icon:'🏠', label:'Daily Life · 家庭與日常'},
   {id:'lifestyle', icon:'✈️', label:'Lifestyle · 旅遊休閒健康'},
   {id:'growth', icon:'📚', label:'Growth · 學習與成長'}
@@ -822,8 +821,8 @@ const SCENARIOS = [
   {
     no:'03', cat:'lifestyle', icon:'🏃', accent:'#6BCB77',
     title:'寫進日曆 + 每日定時提醒的訓練計劃',
-    desc:'說出你的目標，Agent 不只生成 PDF 訓練表，還會把每天的訓練自動同步到你的 Google/Apple Calendar，並設定每日定時推送提醒，後台跑完整 4 週。',
-    agentOnly:'Agent 把訓練計劃寫進本地 PDF 後，還會主動呼叫日曆 API 把每日訓練排程寫入你的 Google/Apple Calendar，並設定每天定時觸發提醒；4 週期間在後台運行，無需你重複操作。',
+    desc:'說出你的目標，Agent 不只生成 PDF 訓練表，還會把每天的訓練自動同步到你的系統日曆，並設定每日定時推送提醒，後台跑完整 4 週。',
+    agentOnly:'Agent 把訓練計劃寫進本地 PDF 後，還會主動呼叫日曆 API 把每日訓練排程寫入你的系統日曆，並設定每天定時觸發提醒；4 週期間在後台運行，無需你重複操作。',
     capabilities:['日曆 API 寫入','定時觸發','後台運行','本地寫 PDF'],
     time:'~3 min', level:'intermediate', levelLabel:'進階',
     prompt:`我從零開始想跑步，目標 4 週後能不間斷跑 5 公里。
@@ -834,7 +833,7 @@ const SCENARIOS = [
 請執行：
 ① 設計 4 週日曆式訓練計劃（每天的距離 / 配速 / 跑走交替時間）
 ② 輸出可列印 PDF 到 D:\\Run\\plan_4w.pdf，A4 一張貼冰箱
-③ 把每天的訓練排程寫入我的 Google Calendar（事件名稱、時長、地點欄位填家附近公園）
+③ 把每天的訓練排程寫入我的系統日曆（事件名稱、時長、地點欄位填家附近公園）
 ④ 為每個訓練日早上 6:30 設定推送提醒（含當天訓練重點）
 ⑤ 設定一個每週日 20:00 的定時任務，自動回顧上週完成度並調整下週強度
 繁體中文。`
@@ -871,6 +870,112 @@ const SCENARIOS = [
 ③ 寫一份單檔 HTML 思維導圖（CSS / JS 內聯），支援點擊摺疊 / 展開、線條動畫、滑鼠懸停高亮
 ④ 用淺藍配白色簡潔風格
 ⑤ 寫到 D:\\Reading\\mindmap.html，雙擊可在瀏覽器打開
+繁體中文。`
+  },
+
+  // === Work · 職場與專業 ===
+  {
+    no:'06', cat:'work', icon:'📊', accent:'#3B82F6',
+    title:'季度業務回顧簡報 PPTX 一鍵生成',
+    desc:'把 Excel 數據丟給 Agent，它讀取營收、KPI、客戶數等指標，聯網抓行業基準做對比，自動生成含圖表與分析的季度回顧 PPTX，寫進你電腦直接帶去開會。',
+    agentOnly:'Agent 直接讀取本地 Excel 數據源，聯網抓取行業基準作對比基線，把結構化分析、趨勢圖表與行動建議嵌入 PPTX 寫到你指定路徑；從多源數據讀取到簡報產出全程自動化，開會前打開即可。',
+    capabilities:['讀本地 Excel','聯網抓基準數據','生成 PPTX','圖表嵌入'],
+    time:'~5 min', level:'intermediate', levelLabel:'進階',
+    prompt:`D:\\QBR\\q2_data.xlsx 是本季業務數據（含月度營收、毛利、客戶數、ARPU、Churn Rate），請：
+① 讀取所有 Sheet，提取季度核心指標並計算 QoQ / YoY 變化
+② 聯網搜索本行業（SaaS / 金融科技）最新季度基準數據，與我司數據做對比
+③ 標出優於基準的指標（綠色）與落後項（紅色），分析落後原因
+④ 每個指標配一張趨勢圖（4 季度）
+⑤ 生成季度業務回顧 PPTX，結構：
+   · Slide 1 封面
+   · Slide 2 執行摘要（3 個 Key Takeaway）
+   · Slide 3-5 各指標趨勢 + 行業對比
+   · Slide 6 風險與機遇
+   · Slide 7 下季度 Action Plan（3 條）
+⑥ 輸出到 D:\\QBR\\Q2_Review.pptx
+繁體中文 + 英文混排（指標名稱用英文）。`
+  },
+  {
+    no:'07', cat:'work', icon:'⚖️', accent:'#EF4444',
+    title:'合同 / 招標文件差異比對 + 標記報告',
+    desc:'兩份合同或招標書丟給 Agent，它逐條比對新增、刪除、修改的條款，用顏色標記生成 Word 比對報告，敏感文件全程本地處理。',
+    agentOnly:'Agent 讀取你本地路徑的兩份 Word / PDF 文件，逐條比對條款差異並用顏色標記（新增綠色、刪除紅色、修改橙色），生成帶批註的 DOCX 寫回本地；全程離線處理，敏感合同無需上傳任何雲端平台。',
+    capabilities:['讀本地 Word/PDF','智能條款比對','差異標記','生成 DOCX'],
+    time:'~4 min', level:'intermediate', levelLabel:'進階',
+    prompt:`D:\\Contracts\\vendor_v1.docx 和 D:\\Contracts\\vendor_v2.docx 是同一份服務合同的前後版本，請：
+① 逐條比對兩份文件，識別所有新增、刪除、修改的條款
+② 對每處差異給出：原文 → 修改後文字 + 變更類型（新增 / 刪除 / 修改）
+③ 標記高風險變更：責任限制、保密條款、終止條件、違約金、知識產權歸屬
+④ 生成帶顏色標記的比對報告 DOCX：
+   · 新增條款 = 綠色高亮
+   · 刪除條款 = 紅色刪除線
+   · 修改條款 = 橙色底線 + 批註說明變更內容
+⑤ 最後附一頁「風險摘要」：列出 3-5 條需要法務特別關注的變更
+⑥ 輸出到 D:\\Contracts\\diff_report.docx
+繁體中文。`
+  },
+  {
+    no:'08', cat:'work', icon:'📨', accent:'#8B5CF6',
+    title:'團隊週報自動聚合 + 企業微信 / 郵件推送',
+    desc:'每週五 Agent 自動讀取團隊成員提交的週報，歸納重點、識別風險，生成團隊總結後透過企業微信或郵件推送給主管，全程無需手動匯總。',
+    agentOnly:'Agent 定時觸發讀取多位成員的本地週報文件，自動歸納亮點與風險、生成結構化團隊總結，再透過企業微信 API 或 SMTP 郵件推送給指定主管；跨文件讀取 + 自動聚合 + 跨工具推送一條龍。',
+    capabilities:['多文件讀取','定時觸發','自動歸納','跨工具推送'],
+    time:'~3 min', level:'intermediate', levelLabel:'進階',
+    prompt:`設定每週五 17:30 自動執行：
+① 讀取 D:\\Weekly\\ 資料夾下所有以本週日期命名的 Word / Markdown 週報（每位團隊成員一份）
+② 自動歸納：
+   · 本週團隊整體進展（3 條 Highlight）
+   · 各成員關鍵交付（每人 1-2 條）
+   · 風險與阻塞項（標紅）
+   · 下週重點計劃
+③ 生成雙語團隊週報（中文主體 + 英文摘要）
+④ 透過企業微信發送給主管（@指定人），同時發 SMTP 郵件到 manager@company.com
+⑤ 備份一份 Markdown 到 D:\\Weekly\\archive\\team_YYYY_WW.md
+繁體中文 + 英文摘要。`
+  },
+  {
+    no:'09', cat:'work', icon:'📈', accent:'#10B981',
+    title:'銷售數據互動儀表板 HTML',
+    desc:'把 CSV / Excel 銷售數據丟給 Agent，它直接幫你生成含篩選器、圖表、趨勢線的互動儀表板網頁，雙擊離線瀏覽，數據不離開電腦。',
+    agentOnly:'Agent 讀取本地 CSV / Excel 數據後，直接寫出含 Chart.js 圖表、可交互篩選器、趨勢分析的單檔 HTML 儀表板到本地；雙擊即可在瀏覽器探索數據，無需安裝 BI 工具、無需上傳數據到雲端平台。',
+    capabilities:['讀本地數據','寫互動 HTML','圖表可視化','離線可用'],
+    time:'~5 min', level:'intermediate', levelLabel:'進階',
+    prompt:`D:\\Sales\\monthly_2026.csv 是本年度月度銷售數據（欄位：Month, Region, Product, Revenue, Units, Rep），請：
+① 讀取數據並自動識別維度與量度
+② 生成單檔 HTML 互動儀表板，包含：
+   · 頂部 KPI 卡片：YTD 營收、月均增速、最佳區域、最佳產品
+   · 月度營收趨勢折線圖（含 YoY 對比虛線）
+   · 區域銷售柱狀圖（可按月篩選）
+   · 產品佔比甜甜圈圖
+   · 銷售代表排行榜
+③ 篩選器：按 Region / Product / Month 下拉篩選，所有圖表聯動
+④ 配色：白底 + 騰訊藍主色 + 綠色漲 / 紅色跌
+⑤ 輸出到 D:\\Sales\\dashboard.html，雙擊可用、可離線
+繁體中文介面。`
+  },
+  {
+    no:'10', cat:'work', icon:'🗓️', accent:'#F59E0B',
+    title:'會議紀要 → 任務追蹤表 + 日曆提醒',
+    desc:'會議結束後把錄音或筆記丟給 Agent，它自動提取決議事項、指派負責人與截止日，寫入日曆設提醒，同時生成可追蹤進度的 HTML 任務表。',
+    agentOnly:'Agent 讀取本地會議錄音（自動語音轉文字）或筆記文件，提取行動項、負責人和截止日期後，把任務寫入系統日曆並設定提醒，同時生成帶進度追蹤的 HTML 任務表寫到本地；從語音辨識到日曆寫入到任務表產出，跨工具鏈自動完成。',
+    capabilities:['讀本地錄音/筆記','語音轉文字','日曆 API 寫入','跨工具鏈'],
+    time:'~4 min', level:'advanced', levelLabel:'高階',
+    prompt:`D:\\Meetings\\20260518_recording.mp3 是今天項目週會的錄音，請：
+① 將錄音轉為文字，提取所有決議事項與行動項
+② 對每個行動項結構化：
+   · 任務描述
+   · 負責人
+   · 截止日期
+   · 優先級（P0/P1/P2）
+   · 依賴關係
+③ 把每個行動項寫入我的系統日曆（事件名稱、時長 30min、地點欄位填相關項目名）
+④ 為截止日前 1 天設定提醒通知
+⑤ 生成一個互動 HTML 任務追蹤表：
+   · 可按負責人 / 優先級 / 狀態篩選
+   · 可點擊切換狀態（未開始 / 進行中 / 已完成）
+   · 狀態儲存到 localStorage
+   · 顯示完成率進度條
+⑥ HTML 寫到 D:\\Meetings\\action_items.html
 繁體中文。`
   }
 ];
